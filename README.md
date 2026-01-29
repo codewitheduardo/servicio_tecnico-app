@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# 📱 Servicio Técnico App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil **multiplataforma** desarrollada con **Expo (React Native)** para la gestión de **servicios técnicos y presupuestos**, conectada a una **API REST** como backend.
 
-## Get started
+Está pensada para técnicos o pequeñas empresas que brindan servicios como instalación y mantenimiento de **cámaras de seguridad, kits, DVRs y cableado**, permitiendo administrar todo desde el celular.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 🧩 Descripción
 
-2. Start the app
+**Servicio Técnico App** es una aplicación creada con **TypeScript** y **Expo** que permite:
 
-   ```bash
-   npx expo start
-   ```
+- 📋 Listar presupuestos obtenidos desde una **API REST**
+- ➕ Crear nuevos presupuestos
+- 🔍 Ver el detalle de cada presupuesto
+- 🗓 Gestionar fechas y estados de los trabajos
+- 📦 Administrar productos asociados
+- 🌙 Interfaz en **modo oscuro**
+- 📲 Soporte para **Android** (compatible con iOS)
 
-In the output, you'll find options to open the app in a
+La app funciona como **cliente móvil**, separando frontend y backend, aplicando buenas prácticas de arquitectura.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🧰 Tecnologías utilizadas
 
-## Get a fresh project
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- API REST
+- Android
+- React Hooks
+- Componentes reutilizables
 
-When you're ready, run:
+---
+
+## 🔌 Comunicación con la API
+
+La aplicación consume una **API REST externa** para:
+
+- Obtener listados de presupuestos
+- Consultar detalles por ID
+- Crear nuevos registros
+- Mantener la información centralizada
+
+La comunicación se realiza mediante **requests HTTP (GET / POST)**, permitiendo una arquitectura desacoplada y escalable.
+
+---
+
+## 🚀 Comenzando
+
+Estas instrucciones te permitirán ejecutar el proyecto en tu entorno local o en un emulador.
+
+---
+
+## 📋 Prerrequisitos
+
+Antes de comenzar, necesitás tener instalado:
+
+- **Node.js** (v16 o superior)
+- **npm** o **yarn**
+- **Expo CLI**
+
+  ```bash
+  npm install -g expo-cli
+  ```
+
+> Es necesario tener instalado el **.NET SDK**.
+
+---
+
+## 🔧 Instalación
+
+1. Clonar el repositorio:
 
 ```bash
-npm run reset-project
+git clone https://github.com/codewitheduardo/servicio-tecnico-app.git
+cd servicio-tecnico-app
+
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Instalar dependencias:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Ejecutar la aplicación:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+4. Abrir en:
+- Emulador Android
+- Dispositivo físico con Expo Go
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🚧 Estado del proyecto
+
+🟢 **Activo**
+
+Proyecto funcional en desarrollo activo, con foco en buenas prácticas, arquitectura desacoplada y escalabilidad.
+
+---
+
+## ✍️ Autor
+
+**Eduardo Monzón**  
+GitHub: https://github.com/codewitheduardo
