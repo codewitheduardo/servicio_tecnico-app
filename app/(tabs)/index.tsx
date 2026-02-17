@@ -1,98 +1,197 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React from "react";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import ScreenContainer from "../../components/layout/ScreenContainer";
+import { Colors } from "../../constants/colors";
+import { Layout } from "../../constants/layout";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  const dashboardItems = [
+    {
+      title: "Productos",
+      subtitle: "Ver o crear productos",
+      icon: "camera",
+      onPressList: () => router.push("/productos"),
+      onPressCreate: () => router.push("/productos/create"),
+    },
+    {
+      title: "Presupuestos",
+      subtitle: "Ver o crear presupuestos",
+      icon: "document-text",
+      onPressList: () => router.push("/presupuestos"),
+      onPressCreate: () => router.push("/presupuestos/create"),
+    },
+  ];
+
+  return (
+    <ScreenContainer scrollable={false} style={styles.container} maxWidth={375}>
+      <Image
+        source={require("../../assets/images/logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
+      />
+
+      <Text style={styles.title}>Servicio Técnico</Text>
+      <Text style={styles.subtitle}>Andrés de los Santos</Text>
+
+      <View style={styles.cardsContainer}>
+        {dashboardItems.map((item, index) => (
+          <View key={index} style={styles.card}>
+            <View style={styles.cardLeft}>
+              <Ionicons
+                name={item.icon as any}
+                size={48}
+                color={Colors.primary}
+              />
+            </View>
+
+            <View style={styles.cardRight}>
+              <View style={styles.cardText}>
+                <Text style={styles.cardTitle}>{item.title}</Text>
+                <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
+              </View>
+
+              <View style={styles.cardButtons}>
+                <CardButton title="Listar" onPress={item.onPressList} />
+                <CardButton
+                  title="Crear"
+                  onPress={item.onPressCreate}
+                  secondary
+                />
+              </View>
+            </View>
+          </View>
+        ))}
+      </View>
+    </ScreenContainer>
+  );
+}
+
+function CardButton({
+  title,
+  onPress,
+  secondary = false,
+}: {
+  title: string;
+  onPress: () => void;
+  secondary?: boolean;
+}) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={onPress}
+      style={[
+        styles.button,
+        {
+          backgroundColor: secondary ? "#222" : "#111",
+          borderColor: secondary ? "#222" : "rgba(255,255,255,0.3)",
+        },
+      ]}
+    >
+      <Text style={styles.buttonText}>{title}</Text>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    justifyContent: "flex-start",
+    alignItems: "center",
+    paddingHorizontal: Layout.spacing.md,
+    backgroundColor: "#000",
+    marginTop: Layout.spacing.sm,
+    flex: 1,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  logo: {
+    width: 160,
+    height: 160,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  title: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#fff",
+    marginTop: Layout.spacing.xs - 30,
+  },
+
+  subtitle: {
+    fontSize: 16,
+    color: "#aaa",
+    marginTop: Layout.spacing.xs,
+    marginBottom: Layout.spacing.xl,
+  },
+
+  cardsContainer: {
+    width: "100%",
+    maxWidth: 420,
+    gap: Layout.spacing.lg,
+  },
+
+  card: {
+    flexDirection: "row",
+    backgroundColor: "#111",
+    borderRadius: Layout.borderRadius.lg,
+    padding: Layout.spacing.md,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 8,
+    elevation: 5,
+    alignItems: "center",
+    borderColor: "rgba(255,255,255,0.3)",
+    borderWidth: 1,
+  },
+
+  cardLeft: {
+    marginRight: Layout.spacing.md,
+    justifyContent: "center",
+    alignItems: "center",
+    width: 60,
+  },
+
+  cardRight: {
+    flex: 1,
+    justifyContent: "space-between",
+  },
+
+  cardText: {
+    marginBottom: Layout.spacing.md,
+  },
+
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#fff",
+  },
+
+  cardSubtitle: {
+    fontSize: 14,
+    color: "#aaa",
+    marginTop: 2,
+  },
+
+  cardButtons: {
+    flexDirection: "row",
+    gap: Layout.spacing.sm,
+  },
+
+  button: {
+    flex: 1,
+    paddingVertical: Layout.spacing.sm,
+    borderRadius: Layout.borderRadius.md,
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 90,
+    borderWidth: 1,
+  },
+
+  buttonText: {
+    fontWeight: "600",
+    fontSize: 14,
+    color: "#fff",
   },
 });
