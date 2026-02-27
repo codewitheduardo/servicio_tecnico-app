@@ -34,7 +34,13 @@ export default function PresupuestosListScreen() {
     }, [refetch]),
   );
 
-  const estadosFiltro = ["Todos", "Activo", "Finalizado", "En espera"];
+  const estadosFiltro = [
+    "Todos",
+    "En espera",
+    "Confirmado",
+    "En proceso",
+    "Finalizado",
+  ];
   const [filtroEstado, setFiltroEstado] = useState("Todos");
 
   const presupuestosFiltrados = useMemo(() => {
@@ -45,9 +51,9 @@ export default function PresupuestosListScreen() {
     return sorted.filter((p) => p.estado === filtroEstado);
   }, [presupuestos, filtroEstado]);
 
-  const totalActivos = useMemo(() => {
+  const totalEnProceso = useMemo(() => {
     return presupuestos
-      .filter((p) => p.estado === "Activo")
+      .filter((p) => p.estado === "En proceso")
       .reduce((sum, p) => sum + p.monto, 0);
   }, [presupuestos]);
 
@@ -66,8 +72,8 @@ export default function PresupuestosListScreen() {
       </View>
 
       <View style={styles.totalCard}>
-        <Text style={styles.totalLabel}>Total Activos</Text>
-        <Text style={styles.totalMonto}>${totalActivos.toFixed(2)}</Text>
+        <Text style={styles.totalLabel}>Total:</Text>
+        <Text style={styles.totalMonto}>${totalEnProceso.toFixed(2)}</Text>
       </View>
 
       <View style={styles.filtrosContainer}>
@@ -136,18 +142,22 @@ type PresupuestoCardProps = {
 
 function PresupuestoCard({ presupuesto, onPress }: PresupuestoCardProps) {
   const estadoColor =
-    presupuesto.estado === "Activo"
+    presupuesto.estado === "En proceso"
       ? "#2E7D32"
       : presupuesto.estado === "Finalizado"
         ? "#455A64"
-        : "#F9A825";
+        : presupuesto.estado === "Confirmado"
+          ? "#1565C0"
+          : "#F9A825"; // En Espera
 
   const estadoIcon =
-    presupuesto.estado === "Activo"
-      ? "check-circle-outline"
+    presupuesto.estado === "En proceso"
+      ? "progress-wrench"
       : presupuesto.estado === "Finalizado"
         ? "checkbox-marked-circle-outline"
-        : "alert-circle-outline";
+        : presupuesto.estado === "Confirmado"
+          ? "check-decagram-outline"
+          : "clock-outline"; // En Espera
 
   return (
     <TouchableOpacity

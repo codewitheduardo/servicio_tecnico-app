@@ -1,3 +1,4 @@
+// app/presupuestos/create.tsx
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -53,13 +54,31 @@ export default function PresupuestoCreateScreen() {
       monto: montoNum,
     };
 
-    try {
-      await createPresupuesto(presupuesto);
-      Alert.alert("Éxito", "Presupuesto creado correctamente");
-      router.back();
-    } catch (e: any) {
-      Alert.alert("Error", e.message || "No se pudo crear el presupuesto");
-    }
+    Alert.alert(
+      "Confirmar presupuesto",
+      `Cliente: ${cliente}\nDirección: ${direccion}\nFecha: ${fecha.toLocaleDateString()}\nMonto: $${montoNum.toFixed(
+        2,
+      )}\n\n¿Querés crear este presupuesto?`,
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Confirmar",
+          style: "default",
+          onPress: async () => {
+            try {
+              await createPresupuesto(presupuesto);
+              Alert.alert("Éxito", "Presupuesto creado correctamente");
+              router.back();
+            } catch (e: any) {
+              Alert.alert(
+                "Error",
+                e?.message || "No se pudo crear el presupuesto",
+              );
+            }
+          },
+        },
+      ],
+    );
   };
 
   if (loading) {
@@ -79,6 +98,7 @@ export default function PresupuestoCreateScreen() {
       >
         <Text style={styles.inputText}>{fecha.toLocaleDateString()}</Text>
       </TouchableOpacity>
+
       {showDatePicker && (
         <DateTimePicker
           value={fecha}

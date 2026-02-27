@@ -47,7 +47,7 @@ export default function PresupuestoDetailScreen() {
     error: errorMonto,
   } = useUpdatePresupuestoMonto();
 
-  const canEditMonto = presupuesto?.estado === "Activo";
+  const canEditMonto = presupuesto?.estado === "En proceso";
   const [isEditingMonto, setIsEditingMonto] = useState(false);
   const [montoDraft, setMontoDraft] = useState("");
 
@@ -133,31 +133,64 @@ export default function PresupuestoDetailScreen() {
     );
   }
 
+  const estadoActual = (presupuesto.estado ?? "").trim();
+
   let nextEstado: EstadoPresupuesto | null = null;
   let iconName = "";
   let nextColor = "";
 
-  if (presupuesto.estado === "En espera") {
-    nextEstado = "Activo";
-    iconName = "checkmark-circle-outline";
+  if (estadoActual === "En Espera" || estadoActual === "En espera") {
+    nextEstado = "Confirmado";
+    iconName = "checkmark-circle-outline"; // Ionicons (AnimatedButton)
+    nextColor = "#1565C0";
+  } else if (estadoActual === "Confirmado") {
+    nextEstado = "En proceso";
+    iconName = "construct-outline"; // Ionicons (AnimatedButton)
     nextColor = "#2E7D32";
-  } else if (presupuesto.estado === "Activo") {
+  } else if (estadoActual === "En proceso") {
     nextEstado = "Finalizado";
-    iconName = "checkmark-done-circle-outline";
+    iconName = "checkmark-done-circle-outline"; // Ionicons (AnimatedButton)
     nextColor = "#455A64";
   }
 
   const handleCambiarEstado = async () => {
     if (!nextEstado) return;
-    await updateEstado({ id: presupuesto.id, estado: nextEstado }, refetch);
+
+    Alert.alert(
+      "Confirmar cambio de estado",
+      `Vas a cambiar el estado:\n\n${estadoActual} → ${nextEstado}\n\n¿Querés continuar?`,
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Confirmar",
+          style: "default",
+          onPress: async () => {
+            try {
+              await updateEstado(
+                { id: presupuesto.id, estado: nextEstado },
+                refetch,
+              );
+              Alert.alert("Listo", `Estado actualizado a "${nextEstado}" ✅`);
+            } catch (e: any) {
+              Alert.alert(
+                "Error",
+                e?.message || "No se pudo cambiar el estado",
+              );
+            }
+          },
+        },
+      ],
+    );
   };
 
   const estadoColor =
-    presupuesto.estado === "Activo"
+    estadoActual === "En proceso"
       ? "#2E7D32"
-      : presupuesto.estado === "Finalizado"
+      : estadoActual === "Finalizado"
         ? "#455A64"
-        : "#F9A825";
+        : estadoActual === "Confirmado"
+          ? "#1565C0"
+          : "#F9A825"; // En Espera
 
   const fecha = presupuesto.fecha
     ? new Date(presupuesto.fecha).toLocaleDateString("es-UY", {
@@ -217,11 +250,13 @@ export default function PresupuestoDetailScreen() {
         <View style={[styles.iconContainer, { backgroundColor: estadoColor }]}>
           <MaterialCommunityIcons
             name={
-              presupuesto.estado === "Activo"
-                ? "check-circle-outline"
-                : presupuesto.estado === "Finalizado"
+              estadoActual === "En proceso"
+                ? "progress-wrench" // MaterialCommunityIcons válido
+                : estadoActual === "Finalizado"
                   ? "check-circle"
-                  : "alert-circle-outline"
+                  : estadoActual === "Confirmado"
+                    ? "check-decagram-outline"
+                    : "clock-outline" // En Espera
             }
             size={50}
             color="#fff"

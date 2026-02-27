@@ -1,4 +1,9 @@
-export type EstadoPresupuesto = "En espera" | "Activo" | "Finalizado";
+export type EstadoPresupuesto =
+  | "En espera"
+  | "Confirmado"
+  | "En proceso"
+  | "Finalizado";
+
 export type EstadoPresupuestoFiltro = EstadoPresupuesto | "Todos";
 
 export type Presupuesto = {

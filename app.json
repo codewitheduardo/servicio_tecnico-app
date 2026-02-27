@@ -8,15 +8,20 @@
     "scheme": "serviciotecnicoapp",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+
     "ios": {
       "supportsTablet": true,
       "icon": "./assets/images/icono.png"
     },
+
     "android": {
       "package": "com.anonymous.serviciotecnicoapp",
       "userInterfaceStyle": "dark",
       "edgeToEdge": false,
       "icon": "./assets/images/icono.png",
+
+      "usesCleartextTraffic": true,
+
       "navigationBar": {
         "backgroundColor": "#000000",
         "barStyle": "light-content"
@@ -30,39 +35,42 @@
         "backgroundColor": "#FFFFFF"
       }
     },
+
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#FFFFFF"
     },
+
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+
     "extra": {
+      "router": {},
       "eas": {
         "projectId": "23d0fffc-f9e2-4e00-a32e-53df7595b294"
       }
     }
-  },
-  "web": {
-    "output": "static",
-    "favicon": "./assets/images/favicon.png"
-  },
-  "plugins": [
-    "expo-router",
-    [
-      "expo-splash-screen",
-      {
-        "image": "./assets/images/splash-icon.png",
-        "imageWidth": 200,
-        "resizeMode": "contain",
-        "backgroundColor": "#FFFFFF"
-      }
-    ],
-    "@react-native-community/datetimepicker"
-  ],
-  "experiments": {
-    "typedRoutes": true,
-    "reactCompiler": true
-  },
-  "extra": {
-    "router": {}
   }
 }
