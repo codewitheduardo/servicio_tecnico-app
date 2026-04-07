@@ -1,112 +1,111 @@
-# 📱 Servicio Técnico App
+# 📱 Technical Service App
 
-Aplicación móvil **multiplataforma** desarrollada con **Expo (React Native)** para la gestión de **servicios técnicos y presupuestos**, conectada a una **API REST** como backend.
+A **cross-platform** mobile application developed with **Expo (React Native)** for managing **technical services and budgets**, connected to a **REST API** as the backend.
 
-Está pensada para técnicos o pequeñas empresas que brindan servicios como instalación y mantenimiento de **cámaras de seguridad, kits, DVRs y cableado**, permitiendo administrar todo desde el celular.
-
----
-
-## 🧩 Descripción
-
-**Servicio Técnico App** es una aplicación creada con **TypeScript** y **Expo** que permite:
-
-- 📋 Listar presupuestos obtenidos desde una **API REST**
-- ➕ Crear nuevos presupuestos
-- 🔍 Ver el detalle de cada presupuesto
-- 🗓 Gestionar fechas y estados de los trabajos
-- 📦 Administrar productos asociados
-- 🌙 Interfaz en **modo oscuro**
-- 📲 Soporte para **Android** (compatible con iOS)
-
-La app funciona como **cliente móvil**, separando frontend y backend, aplicando buenas prácticas de arquitectura.
+It is designed for technicians or small businesses that provide services such as installation and maintenance of **security cameras, kits, DVRs, and wiring**, allowing them to manage everything from their mobile device.
 
 ---
 
-## 🧰 Tecnologías utilizadas
+## 🧩 Description
+
+**Technical Service App** is an application built with **TypeScript** and **Expo** that allows users to:
+
+- 📋 List budgets retrieved from a **REST API**
+- ➕ Create new budgets
+- 🔍 View the details of each budget
+- 🗓 Manage work dates and statuses
+- 📦 Manage associated products
+- 🌙 Use a **dark mode** interface
+- 📲 Run on **Android** (compatible with iOS)
+
+The app works as a **mobile client**, separating frontend and backend while applying good architectural practices.
+
+---
+
+## 🧰 Technologies Used
 
 - React Native
 - Expo
 - Expo Router
 - TypeScript
-- API REST
+- REST API
 - Android
 - React Hooks
-- Componentes reutilizables
+- Reusable components
 
 ---
 
-## 🔌 Comunicación con la API
+## 🔌 API Communication
 
-La aplicación consume una **API REST externa** para:
+The application consumes an external **REST API** to:
 
-- Obtener listados de presupuestos
-- Consultar detalles por ID
-- Crear nuevos registros
-- Mantener la información centralizada
+- Retrieve budget lists
+- Fetch details by ID
+- Create new records
+- Keep information centralized
 
-La comunicación se realiza mediante **requests HTTP (GET / POST)**, permitiendo una arquitectura desacoplada y escalable.
-
----
-
-## 🚀 Comenzando
-
-Estas instrucciones te permitirán ejecutar el proyecto en tu entorno local o en un emulador.
+Communication is handled through **HTTP requests (GET / POST)**, enabling a decoupled and scalable architecture.
 
 ---
 
-## 📋 Prerrequisitos
+## 🚀 Getting Started
 
-Antes de comenzar, necesitás tener instalado:
+These instructions will help you run the project in your local environment or on an emulator.
 
-- **Node.js** (v16 o superior)
-- **npm** o **yarn**
+---
+
+## 📋 Prerequisites
+
+Before starting, make sure you have installed:
+
+- **Node.js** (v16 or later)
+- **npm** or **yarn**
 - **Expo CLI**
 
   ```bash
   npm install -g expo-cli
   ```
 
-> Es necesario tener instalado el **.NET SDK**.
+> It is necessary to have the **.NET SDK** installed.
 
 ---
 
-## 🔧 Instalación
+## 🔧 Installation
 
-1. Clonar el repositorio:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/codewitheduardo/servicio-tecnico-app.git
 cd servicio-tecnico-app
-
 ```
 
-2. Instalar dependencias:
+2. Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Ejecutar la aplicación:
+3. Run the application:
 
 ```bash
 npx expo start
 ```
 
-4. Abrir en:
-- Emulador Android
-- Dispositivo físico con Expo Go
+4. Open it on:
+- Android emulator
+- Physical device with Expo Go
 
 ---
 
-## 🚧 Estado del proyecto
+## 🚧 Project Status
 
-🟢 **Activo**
+🟢 **Active**
 
-Proyecto funcional en desarrollo activo, con foco en buenas prácticas, arquitectura desacoplada y escalabilidad.
+Functional project under active development, focused on good practices, decoupled architecture, and scalability.
 
 ---
 
-## ✍️ Autor
+## ✍️ Author
 
 **Eduardo Monzón**  
 GitHub: https://github.com/codewitheduardo
