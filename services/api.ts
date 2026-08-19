@@ -1,7 +1,6 @@
 import axios from "axios";
 
-export const API_BASE =
-  "https://sistemawebapi20260130232747-baexe0e4h7hnahbw.canadacentral-01.azurewebsites.net/api";
+export const API_BASE = "https://servicio-tecnico-api.onrender.com/api";
 
 export const api = axios.create({
   baseURL: API_BASE,
