@@ -64,7 +64,7 @@ export default function ProductoCreateScreen() {
       Alert.alert("Éxito", "Producto creado correctamente");
       router.back();
     } catch (e: any) {
-      Alert.alert("Error", e.message || "No se pudo crear el producto");
+      Alert.alert("No se guardó", e.message);
     }
   };
 
@@ -168,6 +168,7 @@ export default function ProductoCreateScreen() {
 
       <AnimatedButton
         icon="checkmark"
+        accessibilityLabel="Guardar producto"
         style={styles.fab}
         iconSize={34}
         onPress={handleGuardar}

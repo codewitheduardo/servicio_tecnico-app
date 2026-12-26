@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PresupuestoEditarEstado } from "../models/Presupuesto";
 import { presupuestosService } from "../services/presupuestoService";
+import { mensajeDeError } from "../services/errores";
 
 export const useUpdatePresupuestoEstado = () => {
   const [loading, setLoading] = useState(false);
@@ -16,12 +17,11 @@ export const useUpdatePresupuestoEstado = () => {
       await presupuestosService.updateEstado(dto);
 
       if (refetch) refetch();
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Error al actualizar estado",
-      );
+    } catch (err) {
+      const mensaje = mensajeDeError(err);
+      setError(mensaje);
+      // La pantalla necesita enterarse: si no, avisa que guardó cuando no fue así.
+      throw new Error(mensaje);
     } finally {
       setLoading(false);
     }

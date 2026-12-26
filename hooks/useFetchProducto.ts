@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Producto } from "../models/Producto";
 import { productosService } from "../services/productoService";
+import { mensajeDeError } from "../services/errores";
 
 export const useFetchProducto = (id: number) => {
   const [data, setData] = useState<Producto | null>(null);
@@ -13,12 +14,8 @@ export const useFetchProducto = (id: number) => {
     try {
       const res = await productosService.getById(id);
       setData(res);
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Error al cargar producto",
-      );
+    } catch (err) {
+      setError(mensajeDeError(err));
     } finally {
       setLoading(false);
     }

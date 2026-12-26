@@ -24,6 +24,7 @@ interface AnimatedButtonProps {
   textColor?: string;
   iconSize?: number;
   iconColor?: string;
+  accessibilityLabel?: string;
 }
 
 const AnimatedButton: React.FC<AnimatedButtonProps> = ({
@@ -36,6 +37,7 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   textColor,
   iconSize,
   iconColor,
+  accessibilityLabel,
 }) => {
   const scale = useRef(new Animated.Value(1)).current;
   const scheme = useColorScheme();
@@ -56,6 +58,8 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
 
   return (
     <TouchableWithoutFeedback
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       onPress={loading ? undefined : onPress}

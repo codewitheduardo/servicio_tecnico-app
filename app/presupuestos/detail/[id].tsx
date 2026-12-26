@@ -16,7 +16,7 @@ import ViewShot, { captureRef } from "react-native-view-shot";
 
 import ScreenContainer from "../../../components/layout/ScreenContainer";
 import AnimatedButton from "../../../components/ui/AnimatedButton";
-import { EmptyState } from "../../../components/ui/EmptyState";
+import { ErrorDeCarga } from "../../../components/ui/ErrorDeCarga";
 import { InputField } from "../../../components/ui/InputField";
 import { Loading } from "../../../components/ui/Loading";
 
@@ -72,8 +72,15 @@ export default function PresupuestoDetailScreen() {
     if (!presupuesto || !canEditMonto) return;
     if (!Number.isFinite(montoDraftNumber) || montoDraftNumber <= 0) return;
 
-    await updateMonto({ id: presupuesto.id, monto: montoDraftNumber }, refetch);
-    setIsEditingMonto(false);
+    try {
+      await updateMonto(
+        { id: presupuesto.id, monto: montoDraftNumber },
+        refetch,
+      );
+      setIsEditingMonto(false);
+    } catch {
+      // El editor queda abierto con lo escrito y muestra el motivo (errorMonto).
+    }
   };
 
   const shotRef = useRef<ViewShot>(null);
@@ -125,9 +132,10 @@ export default function PresupuestoDetailScreen() {
   if (error || !presupuesto) {
     return (
       <ScreenContainer scrollable={false}>
-        <EmptyState
-          title="Presupuesto no encontrado"
-          description="No se pudo cargar el presupuesto"
+        <ErrorDeCarga
+          titulo="No se pudo abrir el presupuesto"
+          detalle={error ?? "Probá de nuevo."}
+          onReintentar={refetch}
         />
       </ScreenContainer>
     );
@@ -172,10 +180,7 @@ export default function PresupuestoDetailScreen() {
               );
               Alert.alert("Listo", `Estado actualizado a "${nextEstado}" ✅`);
             } catch (e: any) {
-              Alert.alert(
-                "Error",
-                e?.message || "No se pudo cambiar el estado",
-              );
+              Alert.alert("No se cambió el estado", e.message);
             }
           },
         },
@@ -278,6 +283,7 @@ export default function PresupuestoDetailScreen() {
 
             <TouchableOpacity
               accessibilityRole="button"
+              accessibilityLabel="Guardar imagen para el cliente"
               onPress={guardarCapturaDescripcion}
               style={styles.iconBtn}
             >
@@ -299,6 +305,7 @@ export default function PresupuestoDetailScreen() {
             {canEditMonto && !isEditingMonto && (
               <TouchableOpacity
                 accessibilityRole="button"
+                accessibilityLabel="Editar monto"
                 onPress={startEditMonto}
                 style={styles.iconBtn}
               >
@@ -338,6 +345,7 @@ export default function PresupuestoDetailScreen() {
 
               <TouchableOpacity
                 accessibilityRole="button"
+                accessibilityLabel="Guardar monto"
                 onPress={handleGuardarMonto}
                 disabled={
                   updatingMonto ||
@@ -365,6 +373,7 @@ export default function PresupuestoDetailScreen() {
 
               <TouchableOpacity
                 accessibilityRole="button"
+                accessibilityLabel="Cancelar"
                 onPress={cancelEditMonto}
                 disabled={updatingMonto}
                 style={[
@@ -392,6 +401,7 @@ export default function PresupuestoDetailScreen() {
 
       <AnimatedButton
         icon="arrow-back"
+        accessibilityLabel="Volver"
         style={styles.fabBack}
         onPress={() => router.back()}
       />
@@ -399,6 +409,7 @@ export default function PresupuestoDetailScreen() {
       {nextEstado && (
         <AnimatedButton
           icon={iconName as any}
+          accessibilityLabel={`Pasar a ${nextEstado}`}
           iconSize={32}
           iconColor="#fff"
           style={{ ...styles.fabEstado, backgroundColor: nextColor }}

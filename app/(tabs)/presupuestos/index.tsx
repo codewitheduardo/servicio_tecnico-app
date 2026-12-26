@@ -12,6 +12,7 @@ import {
 import ScreenContainer from "../../../components/layout/ScreenContainer";
 import AnimatedButton from "../../../components/ui/AnimatedButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
+import { ErrorDeCarga } from "../../../components/ui/ErrorDeCarga";
 import { Loading } from "../../../components/ui/Loading";
 
 import { Colors } from "../../../constants/colors";
@@ -58,7 +59,7 @@ export default function PresupuestosListScreen() {
   }, [presupuestos]);
 
   if (loading) return <LoadingScreen text="Cargando presupuestos..." />;
-  if (error) return <ErrorScreen />;
+  if (error) return <ErrorScreen detalle={error} onReintentar={refetch} />;
 
   return (
     <ScreenContainer scrollable={false} maxWidth={375}>
@@ -127,6 +128,7 @@ export default function PresupuestosListScreen() {
 
       <AnimatedButton
         icon="add"
+        accessibilityLabel="Crear presupuesto"
         iconSize={34}
         onPress={() => router.push("/presupuestos/create")}
         style={styles.fab}
@@ -195,12 +197,19 @@ function LoadingScreen({ text }: { text: string }) {
   );
 }
 
-function ErrorScreen() {
+function ErrorScreen({
+  detalle,
+  onReintentar,
+}: {
+  detalle: string;
+  onReintentar: () => void;
+}) {
   return (
     <ScreenContainer>
-      <EmptyState
-        title="Error"
-        description="No se pudieron cargar los presupuestos"
+      <ErrorDeCarga
+        titulo="No se pudieron cargar los presupuestos"
+        detalle={detalle}
+        onReintentar={onReintentar}
       />
     </ScreenContainer>
   );

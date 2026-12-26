@@ -6,11 +6,13 @@ import { Alert, StyleSheet, Text, View } from "react-native";
 import ScreenContainer from "../../../components/layout/ScreenContainer";
 import AnimatedButton from "../../../components/ui/AnimatedButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
+import { ErrorDeCarga } from "../../../components/ui/ErrorDeCarga";
 import { Loading } from "../../../components/ui/Loading";
 
 import { Colors } from "../../../constants/colors";
 import { Layout } from "../../../constants/layout";
 import { useFetchProducto } from "../../../hooks/useFetchProducto";
+import { mensajeDeError } from "../../../services/errores";
 import { productosService } from "../../../services/productoService";
 
 const iconMap: Record<string, string> = {
@@ -58,9 +60,10 @@ export default function ProductoDetailScreen() {
   if (error || !producto) {
     return (
       <ScreenContainer scrollable={false}>
-        <EmptyState
-          title="Producto no encontrado"
-          description="No se pudo cargar la información del producto"
+        <ErrorDeCarga
+          titulo="No se pudo abrir el producto"
+          detalle={error ?? "Probá de nuevo."}
+          onReintentar={refetch}
         />
       </ScreenContainer>
     );
@@ -81,11 +84,8 @@ export default function ProductoDetailScreen() {
             try {
               await productosService.delete(productoId);
               router.back();
-            } catch (err: any) {
-              Alert.alert(
-                "Error",
-                err.message || "No se pudo eliminar el producto",
-              );
+            } catch (err) {
+              Alert.alert("No se eliminó", mensajeDeError(err));
             }
           },
         },
@@ -112,12 +112,14 @@ export default function ProductoDetailScreen() {
 
       <AnimatedButton
         icon="arrow-back"
+        accessibilityLabel="Volver"
         style={styles.fabBack}
         onPress={() => router.back()}
       />
 
       <AnimatedButton
         icon="trash"
+        accessibilityLabel="Eliminar producto"
         style={styles.fabDelete}
         onPress={handleDelete}
       />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Presupuesto } from "../models/Presupuesto";
 import { presupuestosService } from "../services/presupuestoService";
+import { mensajeDeError } from "../services/errores";
 
 export const useFetchPresupuesto = (id: number) => {
   const [data, setData] = useState<Presupuesto | null>(null);
@@ -13,12 +14,8 @@ export const useFetchPresupuesto = (id: number) => {
       const res = await presupuestosService.getById(id);
       setData(res);
       setError(null);
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Error al cargar presupuesto",
-      );
+    } catch (err) {
+      setError(mensajeDeError(err));
     } finally {
       setLoading(false);
     }

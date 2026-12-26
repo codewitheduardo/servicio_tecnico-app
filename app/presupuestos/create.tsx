@@ -70,10 +70,7 @@ export default function PresupuestoCreateScreen() {
               Alert.alert("Éxito", "Presupuesto creado correctamente");
               router.back();
             } catch (e: any) {
-              Alert.alert(
-                "Error",
-                e?.message || "No se pudo crear el presupuesto",
-              );
+              Alert.alert("No se guardó", e.message);
             }
           },
         },
@@ -153,6 +150,7 @@ export default function PresupuestoCreateScreen() {
 
       <AnimatedButton
         icon="checkmark"
+        accessibilityLabel="Guardar presupuesto"
         iconSize={34}
         style={styles.fab}
         onPress={handleGuardar}

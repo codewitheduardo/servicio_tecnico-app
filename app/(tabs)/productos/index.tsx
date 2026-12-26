@@ -13,6 +13,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import ScreenContainer from "../../../components/layout/ScreenContainer";
 import AnimatedButton from "../../../components/ui/AnimatedButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
+import { ErrorDeCarga } from "../../../components/ui/ErrorDeCarga";
 import { Loading } from "../../../components/ui/Loading";
 
 import { Colors } from "../../../constants/colors";
@@ -61,9 +62,10 @@ export default function ProductosListScreen() {
   if (error) {
     return (
       <ScreenContainer>
-        <EmptyState
-          title="Error"
-          description="No se pudieron cargar los productos"
+        <ErrorDeCarga
+          titulo="No se pudieron cargar los productos"
+          detalle={error}
+          onReintentar={refetch}
         />
       </ScreenContainer>
     );
@@ -130,6 +132,7 @@ export default function ProductosListScreen() {
 
       <AnimatedButton
         icon="add"
+        accessibilityLabel="Crear producto"
         onPress={() => router.push("/productos/create")}
         iconSize={34} 
         style={{
