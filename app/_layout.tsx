@@ -5,6 +5,8 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { Platform, View } from "react-native";
 
+import { ControlDeSesion } from "../components/sesion/ControlDeSesion";
+
 export const unstable_settings = {
   initialRouteName: "(tabs)",
 };
@@ -33,40 +35,42 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={theme}>
       <View style={{ flex: 1, backgroundColor: "#000" }}>
-        <Stack
-          screenOptions={{
-            headerStyle: { backgroundColor: "#000" },
-            headerTintColor: "#fff",
-            headerTitleAlign: "center",
-            headerTitleStyle: {
-              fontWeight: "600",
-              fontSize: 18,
-            },
-            contentStyle: {
-              backgroundColor: "#000",
-            },
-          }}
-        >
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <ControlDeSesion>
+          <Stack
+            screenOptions={{
+              headerStyle: { backgroundColor: "#000" },
+              headerTintColor: "#fff",
+              headerTitleAlign: "center",
+              headerTitleStyle: {
+                fontWeight: "600",
+                fontSize: 18,
+              },
+              contentStyle: {
+                backgroundColor: "#000",
+              },
+            }}
+          >
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
 
-          <Stack.Screen
-            name="productos/create"
-            options={{ title: "Crear Producto" }}
-          />
-          <Stack.Screen
-            name="productos/detail/[id]"
-            options={{ title: "Detalle del Producto" }}
-          />
+            <Stack.Screen
+              name="productos/create"
+              options={{ title: "Crear Producto" }}
+            />
+            <Stack.Screen
+              name="productos/detail/[id]"
+              options={{ title: "Detalle del Producto" }}
+            />
 
-          <Stack.Screen
-            name="presupuestos/create"
-            options={{ title: "Crear Presupuesto" }}
-          />
-          <Stack.Screen
-            name="presupuestos/detail/[id]"
-            options={{ title: "Detalle del Presupuesto" }}
-          />
-        </Stack>
+            <Stack.Screen
+              name="presupuestos/create"
+              options={{ title: "Crear Presupuesto" }}
+            />
+            <Stack.Screen
+              name="presupuestos/detail/[id]"
+              options={{ title: "Detalle del Presupuesto" }}
+            />
+          </Stack>
+        </ControlDeSesion>
 
         <StatusBar style="light" backgroundColor="#000" />
       </View>

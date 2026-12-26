@@ -1,10 +1,29 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import ScreenContainer from "../../components/layout/ScreenContainer";
 import { Colors } from "../../constants/colors";
 import { Layout } from "../../constants/layout";
+import { sesion } from "../../services/sesion";
+
+function confirmarCierre() {
+  Alert.alert(
+    "Cerrar sesión",
+    "Para volver a usar la app vas a necesitar tu usuario y tu contraseña.",
+    [
+      { text: "Cancelar", style: "cancel" },
+      { text: "Cerrar sesión", style: "destructive", onPress: sesion.cerrar },
+    ],
+  );
+}
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -66,6 +85,14 @@ export default function HomeScreen() {
           </View>
         ))}
       </View>
+
+      <TouchableOpacity
+        accessibilityRole="button"
+        onPress={confirmarCierre}
+        style={styles.cerrarSesion}
+      >
+        <Text style={styles.cerrarSesionTexto}>Cerrar sesión</Text>
+      </TouchableOpacity>
     </ScreenContainer>
   );
 }
@@ -187,6 +214,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     minWidth: 90,
     borderWidth: 1,
+  },
+
+  cerrarSesion: {
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: Layout.spacing.md,
+    marginTop: Layout.spacing.lg,
+  },
+
+  cerrarSesionTexto: {
+    fontSize: 16,
+    color: "#bbb",
+    textDecorationLine: "underline",
   },
 
   buttonText: {

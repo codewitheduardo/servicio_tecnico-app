@@ -2,7 +2,7 @@
   "expo": {
     "name": "Servicio Técnico",
     "slug": "servicio-tecnico-app",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icono.png",
     "scheme": "serviciotecnicoapp",
@@ -58,7 +58,8 @@
           "backgroundColor": "#FFFFFF"
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-secure-store"
     ],
 
     "experiments": {
